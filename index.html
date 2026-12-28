@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishnaveni P | Official Portal</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- BACKGROUND: 3D ROTATING DNA HELIX (60% Visibility) --- */
+        .dna-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 10; 
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .helix {
+            position: relative;
+            width: 200px;
+            height: 600px;
+            transform-style: preserve-3d;
+            animation: rotateHelix 12s linear infinite;
+        }
+
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        @keyframes rotateHelix {
+            from { transform: rotateY(0deg) rotateX(10deg); }
+            to { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        /* --- CONTENT LAYER --- */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            /* Creates a dark focus area in the center */
+            background: radial-gradient(circle at center, rgba(5,5,5,0.2) 0%, var(--dark-bg) 80%);
+        }
+
+        /* --- PROFILE PHOTO WITH BLENDED EDGES --- */
+        .profile-container {
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            /* Soft Edge Blending Effect */
+            -webkit-mask-image: radial-gradient(circle, black 40%, transparent 75%);
+            mask-image: radial-gradient(circle, black 40%, transparent 75%);
+        }
+
+        /* --- GOLD LIGHTNING FOCUS TEXT --- */
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #333 0%, #d4af37 40%, #fff 50%, #d4af37 60%, #333 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: lightningSweep 4s linear infinite;
+        }
+
+        @keyframes lightningSweep {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* --- CLICK TO ENTER BUTTON --- */
+        .enter-link {
+            text-decoration: none;
+            margin-top: 40px;
+        }
+
+        .btn-enter {
+            padding: 15px 45px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-enter:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dna-canvas" id="dna-bg">
+        <div class="helix" id="helix-container"></div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="profile-container">
+            <img src="https://lh3.googleusercontent.com/d/1WFP-AROAXTS0X7lS5npK6g2uHGYmnT5m" class="profile-img" alt="Krishnaveni P">
+        </div>
+        
+        <h1>Krishnaveni P</h1>
+        <p class="subtitle">My Official Web Portal, for academic and subjective content</p>
+        
+        <a href="https://sites.google.com/view/https://sites.google.com/view/krishp/extra-cellular-matrix?authuser=0" class="enter-link">
+            <button class="btn-enter">Biochemistry Cellular Matrix</button>
+        </a>
+    </div>
+
+    <script>
+        // Script to generate the DNA strand dots dynamically
+        const container = document.getElementById('helix-container');
+        const totalDots = 50; 
+        
+        for (let i = 0; i < totalDots; i++) {
+            const angle = (i / totalDots) * Math.PI * 4;
+            const yPos = (i * 12);
+            
+            // Side 1
+            const dot1 = document.createElement('div');
+            dot1.className = 'dot';
+            dot1.style.top = yPos + 'px';
+            dot1.style.left = (Math.cos(angle) * 70 + 100) + 'px';
+            dot1.style.transform = `translateZ(${Math.sin(angle) * 70}px)`;
+            
+            // Side 2 (180 degrees offset)
+            const dot2 = document.createElement('div');
+            dot2.className = 'dot';
+            dot2.style.top = yPos + 'px';
+            dot2.style.left = (Math.cos(angle + Math.PI) * 70 + 100) + 'px';
+            dot2.style.transform = `translateZ(${Math.sin(angle + Math.PI) * 70}px)`;
+            
+            container.appendChild(dot1);
+            container.appendChild(dot2);
+        }
+    </script>
+</body>
+</html>
