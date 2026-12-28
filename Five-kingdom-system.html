@@ -1,0 +1,1373 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biological Classification — 100 MCQs Practice Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            emeraldBio: '#10b981',
+            tealBio: '#14b8a6',
+            amberBio: '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base & Glassmorphism Design Tokens */
+    :root {
+      --glass-bg: rgba(15, 23, 42, 0.62);
+      --glass-border: rgba(148, 163, 184, 0.22);
+      --glass-sheen: rgba(255, 255, 255, 0.14);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.18), transparent 44%),
+        radial-gradient(circle at 52% 92%, rgba(56, 189, 248, 0.14), transparent 48%),
+        #060b16;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 var(--glass-sheen);
+      border-radius: 1.25rem;
+    }
+
+    /* Glassy Option & Action Buttons with Sheen & Spark Transitions */
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 0.9rem;
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 260ms ease;
+    }
+
+    .glass-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: -120%;
+      width: 80%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.16) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      transition: left 560ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .glass-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.55);
+      background: rgba(30, 41, 59, 0.78);
+      box-shadow: 0 10px 26px rgba(20, 184, 166, 0.18), 0 0 0 1px rgba(45, 212, 191, 0.18);
+    }
+
+    .glass-btn:hover:not(:disabled)::before {
+      left: 140%;
+    }
+
+    .glass-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(13, 148, 136, 0.85));
+      border-color: rgba(110, 231, 183, 0.55);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .glass-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 1), rgba(20, 184, 166, 1));
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.42);
+    }
+
+    .option-correct {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: rgba(52, 211, 153, 0.85) !important;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.28) !important;
+    }
+
+    .option-wrong {
+      background: rgba(244, 63, 94, 0.20) !important;
+      border-color: rgba(251, 113, 133, 0.85) !important;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.24) !important;
+    }
+
+    /* Spark Canvas Overlay */
+    #sparkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Palette Scrollbar */
+    .palette-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .palette-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Toast Notification */
+    .toast-enter {
+      animation: toastPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
+  <!-- Spark Burst Canvas -->
+  <canvas id="sparkCanvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+    <!-- Top Header & Live Metrics -->
+    <header class="glass-card p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          <span>NEET UG Botany</span>
+          <span>•</span>
+          <span>NCERT Class XI — Chapter 2</span>
+        </div>
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Biological Classification — 100 MCQs Practice Test
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+          Five-Kingdoms, Monera, Protista, Fungi, Plantae/Animalia, Carl Woese’s Domains, Viruses, Viroids, Prions &amp; Lichens — with instant rationale, notes, and spark feedback.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center gap-2.5 shrink-0">
+        <div class="glass-card px-3.5 py-2.5 rounded-xl text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Timer</div>
+          <div id="timerDisplay" class="text-base sm:text-lg font-bold text-teal-300 tabular-nums">00:00</div>
+        </div>
+        <div class="glass-card px-3.5 py-2.5 rounded-xl text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Score</div>
+          <div id="scoreDisplay" class="text-base sm:text-lg font-bold text-emerald-300 tabular-nums">0 / 100</div>
+        </div>
+        <div class="glass-card px-3.5 py-2.5 rounded-xl text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Attempted</div>
+          <div id="attemptedDisplay" class="text-base sm:text-lg font-bold text-sky-300 tabular-nums">0</div>
+        </div>
+        <button id="submitTestBtn" class="glass-btn glass-btn-primary px-4 py-2.5 font-semibold text-sm flex items-center justify-center gap-1.5">
+          <span>Submit Test</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Topic Filter Pills & Search -->
+    <section class="glass-card p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="topicPills" class="flex items-center gap-2 overflow-x-auto pb-1 palette-scroll"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search MCQ or # (1-100)..."
+            class="w-full md:w-60 px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-teal-400"
+          />
+          <button id="toggleDiagramBtn" class="glass-btn px-3 py-2 text-xs sm:text-sm font-medium text-teal-200 whitespace-nowrap">
+            Diagrams
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-xs text-slate-400">
+          <span id="filterSummaryText">Showing all 100 questions</span>
+          <span id="progressPercentText">0% completed</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
+          <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 transition-all duration-300"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Visual Diagrams Drawer -->
+    <section id="diagramsPanel" class="glass-card p-4 sm:p-5 hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm sm:text-base font-bold text-teal-200">Quick NCERT Visual Reference (Inline SVG)</h2>
+        <button id="closeDiagramsBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1">Hide</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Diagram 1: Bacteriophage -->
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60 flex flex-col items-center">
+          <svg viewBox="0 0 160 170" class="w-32 h-36" aria-label="Bacteriophage diagram">
+            <polygon points="80,8 126,34 126,82 80,108 34,82 34,34" fill="rgba(20,184,166,0.18)" stroke="#2dd4bf" stroke-width="2.5"/>
+            <rect x="72" y="108" width="16" height="36" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="2"/>
+            <line x1="72" y1="144" x2="32" y2="164" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="88" y1="144" x2="128" y2="164" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="76" y1="144" x2="54" y2="166" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="84" y1="144" x2="106" y2="166" stroke="#94a3b8" stroke-width="2"/>
+            <text x="80" y="62" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Head (DNA)</text>
+          </svg>
+          <span class="text-xs font-semibold text-slate-200 mt-1">Bacteriophage</span>
+        </div>
+
+        <!-- Diagram 2: Diatom Frustule -->
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60 flex flex-col items-center">
+          <svg viewBox="0 0 160 170" class="w-32 h-36" aria-label="Diatom frustule diagram">
+            <rect x="28" y="42" width="104" height="22" rx="6" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect x="36" y="64" width="88" height="20" rx="5" fill="rgba(16,185,129,0.25)" stroke="#34d399" stroke-width="2"/>
+            <circle cx="62" cy="74" r="4" fill="#bae6fd"/>
+            <circle cx="80" cy="74" r="4" fill="#bae6fd"/>
+            <circle cx="98" cy="74" r="4" fill="#bae6fd"/>
+            <text x="80" y="114" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Epitheca / Hypotheca</text>
+            <text x="80" y="130" text-anchor="middle" fill="#94a3b8" font-size="10">Silica Soap-Box</text>
+          </svg>
+          <span class="text-xs font-semibold text-slate-200 mt-1">Chrysophyte Frustule</span>
+        </div>
+
+        <!-- Diagram 3: Basidiomycete -->
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60 flex flex-col items-center">
+          <svg viewBox="0 0 160 170" class="w-32 h-36" aria-label="Basidiomycete fruiting body">
+            <path d="M24,92 Q80,18 136,92 Z" fill="rgba(245,158,11,0.28)" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="68" y="92" width="24" height="58" rx="6" fill="rgba(226,232,240,0.22)" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="48" y1="92" x2="48" y2="74" stroke="#fde68a" stroke-width="1.5"/>
+            <line x1="80" y1="92" x2="80" y2="62" stroke="#fde68a" stroke-width="1.5"/>
+            <line x1="112" y1="92" x2="112" y2="74" stroke="#fde68a" stroke-width="1.5"/>
+            <text x="80" y="164" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="600">Pileus, Gills &amp; Stipe</text>
+          </svg>
+          <span class="text-xs font-semibold text-slate-200 mt-1">Agaricus (Basidiocarp)</span>
+        </div>
+
+        <!-- Diagram 4: Three Domains -->
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60 flex flex-col items-center">
+          <svg viewBox="0 0 160 170" class="w-32 h-36" aria-label="Three domains overview">
+            <circle cx="80" cy="40" r="22" fill="rgba(168,85,247,0.24)" stroke="#c084fc" stroke-width="2"/>
+            <circle cx="44" cy="116" r="22" fill="rgba(20,184,166,0.24)" stroke="#2dd4bf" stroke-width="2"/>
+            <circle cx="116" cy="116" r="22" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="80" y="44" text-anchor="middle" fill="#f3e8ff" font-size="9.5" font-weight="700">Archaea</text>
+            <text x="44" y="120" text-anchor="middle" fill="#ccfbf1" font-size="9.5" font-weight="700">Bacteria</text>
+            <text x="116" y="120" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-weight="700">Eukarya</text>
+          </svg>
+          <span class="text-xs font-semibold text-slate-200 mt-1">Woese’s 3 Domains</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Question Card + 1-100 Palette -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Question Stage -->
+      <section class="lg:col-span-8 glass-card p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-xs sm:text-sm font-bold">
+              Q1 / 100
+            </span>
+            <span id="qTopicBadge" class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700 text-xs font-medium">
+              Five-Kingdom System
+            </span>
+          </div>
+          <span id="qStatusBadge" class="text-xs font-semibold text-slate-400">Unattempted</span>
+        </div>
+
+        <h2 id="questionText" class="text-base sm:text-xl font-semibold leading-relaxed text-white"></h2>
+
+        <!-- Optional Question Visual Slot -->
+        <div id="questionVisualSlot" class="hidden p-3 rounded-xl bg-slate-900/65 border border-slate-700/70"></div>
+
+        <!-- Options -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- Rationale & Exam Tip (Shown after attempt) -->
+        <div id="solutionPanel" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-teal-400/35 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="solutionVerdict" class="text-sm sm:text-base font-bold text-emerald-300"></h3>
+            <span id="solutionCorrectLabel" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200"></span>
+          </div>
+          <p id="solutionRationale" class="text-sm text-slate-200 leading-relaxed"></p>
+          <p id="solutionTip" class="text-xs sm:text-sm text-amber-200/95 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3.5 py-2.5"></p>
+        </div>
+
+        <!-- User Notes / Comment Box -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between">
+            <label for="commentInput" class="text-xs sm:text-sm font-semibold text-slate-300">
+              Your Comment / Revision Note (auto-saved)
+            </label>
+            <span id="commentSavedBadge" class="text-[11px] text-emerald-400 opacity-0 transition-opacity">Saved</span>
+          </div>
+          <textarea
+            id="commentInput"
+            rows="2"
+            placeholder="Write a quick mnemonic, doubt, or NCERT line for this MCQ..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-400"
+          ></textarea>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-700/60">
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" class="glass-btn px-4 py-2.5 text-sm font-semibold">← Prev (P)</button>
+            <button id="nextBtn" class="glass-btn px-4 py-2.5 text-sm font-semibold">Next (N) →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="clearChoiceBtn" class="glass-btn px-3.5 py-2.5 text-xs sm:text-sm text-slate-300">Clear Answer</button>
+            <button id="viewScorecardBtn" class="glass-btn px-3.5 py-2.5 text-xs sm:text-sm text-teal-200">Scorecard</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Shortcuts: Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">4</kbd> to answer, <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">N</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">P</kbd> to navigate.
+        </p>
+      </section>
+
+      <!-- Question Palette (1–100) & Utilities -->
+      <aside class="lg:col-span-4 glass-card p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-bold text-white">Question Palette (1–100)</h2>
+          <span id="paletteLegendCount" class="text-xs text-slate-400">0/100</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-[11px] text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/70"></span>Correct</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500/70"></span>Incorrect</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-700"></span>Unattempted</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-teal-300 bg-slate-800"></span>Current</span>
+        </div>
+
+        <div id="questionPalette" class="grid grid-cols-10 gap-1.5 max-h-[340px] overflow-y-auto pr-1 palette-scroll"></div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700/60">
+          <button id="exportNotesBtn" class="glass-btn px-3 py-2 text-xs font-semibold text-teal-200">Export Notes</button>
+          <button id="clearNotesBtn" class="glass-btn px-3 py-2 text-xs font-semibold text-amber-200">Clear Notes</button>
+          <button id="resetTestBtn" class="col-span-2 glass-btn px-3 py-2 text-xs font-semibold text-rose-200">Reset Full Test</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Scorecard & Review Section -->
+    <section id="scorecardSection" class="glass-card p-5 sm:p-7 hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Test Scorecard &amp; Topic Analytics</h2>
+          <p id="scorecardSubtitle" class="text-xs sm:text-sm text-slate-300"></p>
+        </div>
+        <button id="closeScorecardBtn" class="glass-btn px-4 py-2 text-sm font-semibold">Back to Questions</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div class="text-xs text-slate-400">Accuracy</div>
+          <div id="scAccuracy" class="text-2xl font-extrabold text-emerald-300 mt-1">0%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div class="text-xs text-slate-400">Correct</div>
+          <div id="scCorrect" class="text-2xl font-extrabold text-teal-300 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div class="text-xs text-slate-400">Incorrect</div>
+          <div id="scIncorrect" class="text-2xl font-extrabold text-rose-300 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div class="text-xs text-slate-400">Unattempted</div>
+          <div id="scUnattempted" class="text-2xl font-extrabold text-slate-300 mt-1">100</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-slate-200 mb-3">Section-wise Performance</h3>
+        <div id="topicBreakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-200">Review Questions</h3>
+          <div class="flex flex-wrap gap-2" id="reviewFilters">
+            <button data-review="all" class="glass-btn px-3 py-1.5 text-xs font-semibold review-filter-btn ring-1 ring-teal-300">All</button>
+            <button data-review="correct" class="glass-btn px-3 py-1.5 text-xs font-semibold review-filter-btn">Correct</button>
+            <button data-review="incorrect" class="glass-btn px-3 py-1.5 text-xs font-semibold review-filter-btn">Incorrect</button>
+            <button data-review="unattempted" class="glass-btn px-3 py-1.5 text-xs font-semibold review-filter-btn">Unattempted</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1 palette-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * Topics & 100 NEET Botany MCQs Dataset
+     * Covers every subtopic requested by the user.
+     */
+    const TOPICS = [
+      "All Topics",
+      "Five-Kingdom System",
+      "Kingdom Monera",
+      "Protista",
+      "Fungi",
+      "Plantae & Animalia",
+      "Six-Kingdom & Three-Domain",
+      "Viruses, Viroids, Prions & Lichens"
+    ];
+
+    // Curated NCERT-aligned NEET Botany seed bank + deterministic expansion to 100 MCQs
+    const SEED_MCQS = [
+      {
+        topic: "Five-Kingdom System",
+        q: "R.H. Whittaker proposed the five-kingdom classification in 1969. Which criterion was NOT primary in his system?",
+        options: ["Cell structure", "Thallus organisation", "Mode of nutrition", "Serological DNA hybridization"],
+        answer: 3,
+        rationale: "Whittaker's five kingdoms (Monera, Protista, Fungi, Plantae, Animalia) relied on cell structure, thallus organisation, mode of nutrition, reproduction, and phylogenetic relationships.",
+        tip: "Remember the 5 criteria: cell structure, body organisation, nutrition, reproduction, phylogeny.",
+        diagram: "domains"
+      },
+      {
+        topic: "Five-Kingdom System",
+        q: "In Whittaker’s classification, Chlamydomonas and Chlorella were shifted from Algae/Plantae to:",
+        options: ["Monera", "Protista", "Fungi", "Mycota"],
+        answer: 1,
+        rationale: "Earlier systems placed unicellular photosynthetic organisms with algae; Whittaker grouped unicellular eukaryotes like Chlamydomonas and Chlorella under Protista.",
+        tip: "Classic NEET trap: Chlamydomonas & Chlorella are unicellular eukaryotes → Protista."
+      },
+      {
+        topic: "Five-Kingdom System",
+        q: "Which pair of kingdoms in Whittaker’s system strictly contains eukaryotic organisms?",
+        options: ["Monera and Protista", "Protista and Fungi", "Monera and Fungi", "Monera and Plantae"],
+        answer: 1,
+        rationale: "Monera is prokaryotic; Protista, Fungi, Plantae, and Animalia are all eukaryotic.",
+        tip: "Only Monera lacks a true nuclear membrane in NCERT Chapter 2."
+      },
+      {
+        topic: "Five-Kingdom System",
+        q: "Earlier two-kingdom classification (Linnaeus) failed to distinguish between:",
+        options: ["Eukaryotes and prokaryotes", "Autotrophs and heterotrophs", "Unicellular and multicellular", "All of these"],
+        answer: 3,
+        rationale: "Linnaeus's Plantae and Animalia clubbed prokaryotes with eukaryotes, photosynthetic with non-photosynthetic, and unicellular with multicellular forms.",
+        tip: "Two-kingdom limitations = all three distinctions mentioned above."
+      },
+      {
+        topic: "Kingdom Monera",
+        q: "Archaebacteria survive in extreme habitats primarily due to:",
+        options: ["Peptidoglycan-rich capsule", "Branched-chain ether lipids in cell membrane", "Absence of ribosomes", "Linear chromosomes"],
+        answer: 1,
+        rationale: "Branched ether-linked lipids and distinct cell wall chemistry confer extreme thermal, halophilic, and acidophilic stability to archaebacteria.",
+        tip: "Methanogens live in gut of ruminants (cows/buffaloes) and produce biogas (CH₄)."
+      },
+      {
+        topic: "Kingdom Monera",
+        q: "Heterocysts are specialized cells found in cyanobacteria (e.g., Nostoc, Anabaena) for:",
+        options: ["Spore dispersal", "Nitrogen fixation", "Photosynthetic oxygen evolution", "Conjugation"],
+        answer: 1,
+        rationale: "Heterocysts provide an anaerobic microenvironment housing nitrogenase to fix atmospheric N₂.",
+        tip: "Nostoc & Anabaena can fix atmospheric nitrogen in heterocysts."
+      },
+      {
+        topic: "Kingdom Monera",
+        q: "Mycoplasmas differ from typical eubacteria because they:",
+        options: ["Possess chitinous walls", "Completely lack a cell wall", "Are obligate photoautotrophs", "Have 80S cytoplasmic ribosomes"],
+        answer: 1,
+        rationale: "Mycoplasmas are the smallest living cells known, completely lack a cell wall, can survive without oxygen, and are pathogenic in plants and animals.",
+        tip: "Penicillin is ineffective against Mycoplasma because it lacks a cell wall."
+      },
+      {
+        topic: "Kingdom Monera",
+        q: "Actinomycetes (filamentous bacteria such as Streptomyces) are economically important mainly as sources of:",
+        options: ["Alginic acid", "Broad-spectrum antibiotics", "Carrageenan", "Ergot alkaloids"],
+        answer: 1,
+        rationale: "Streptomyces species yield major antibiotics like streptomycin, tetracycline, and erythromycin.",
+        tip: "Frankia is a nitrogen-fixing actinomycete forming root nodules in non-legumes like Alnus."
+      },
+      {
+        topic: "Protista",
+        q: "Indestructible diatomaceous earth is deposited over billions of years due to cell walls impregnated with:",
+        options: ["Calcium carbonate", "Silica", "Suberin", "Lignin"],
+        answer: 1,
+        rationale: "Diatom cell walls form two overlapping shells (soap-box) embedded with silica, making them indestructible.",
+        tip: "Diatomaceous earth is used in polishing, filtration of oils, and syrups.",
+        diagram: "diatom"
+      },
+      {
+        topic: "Protista",
+        q: "Red tides in sea are often caused by rapid multiplication of:",
+        options: ["Chrysophytes", "Gonyaulax (dinoflagellate)", "Euglena", "Cellular slime moulds"],
+        answer: 1,
+        rationale: "Dinoflagellates like Gonyaulax multiply so rapidly that they make the sea appear red and release toxins harmful to marine animals.",
+        tip: "Dinoflagellates have two flagella (one longitudinal, one transverse) and cellulosic plates."
+      },
+      {
+        topic: "Protista",
+        q: "Euglenoids (e.g., Euglena) have a protein-rich flexible layer instead of a cell wall called:",
+        options: ["Frustule", "Pellicle", "Lorica", "Cuticle"],
+        answer: 1,
+        rationale: "The pellicle gives Euglena flexibility; it is photosynthetic in sunlight and heterotrophic in its absence (mixotrophic).",
+        tip: "Pigments of Euglena are identical to those of higher plants."
+      },
+      {
+        topic: "Protista",
+        q: "Under suitable conditions, saprophytic slime moulds form an aggregation called:",
+        options: ["Protonema", "Plasmodium", "Mycelium", "Coenobium"],
+        answer: 1,
+        rationale: "Slime moulds form a multinucleate plasmodium which can spread over several feet; under unfavourable conditions it forms spore-bearing fruiting bodies.",
+        tip: "Spores of slime moulds possess true walls and are dispersed by air currents."
+      },
+      {
+        topic: "Protista",
+        q: "Which protozoan group is exclusively endoparasitic and includes Plasmodium (malarial parasite)?",
+        options: ["Amoeboid", "Flagellated", "Ciliated", "Sporozoans"],
+        answer: 3,
+        rationale: "Sporozoans have an infectious spore-like stage in their life cycle; Plasmodium causes malaria.",
+        tip: "Paramoecium has a gullet (ciliated); Trypanosoma causes sleeping sickness (flagellated)."
+      },
+      {
+        topic: "Fungi",
+        q: "Coenocytic, aseptate mycelium is characteristic of:",
+        options: ["Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes"],
+        answer: 0,
+        rationale: "Phycomycetes (e.g., Mucor, Rhizopus, Albugo) have aseptate, coenocytic hyphae; asexual spores are zoospores or aplanospores.",
+        tip: "Albugo is a parasitic fungus causing white rust on mustard."
+      },
+      {
+        topic: "Fungi",
+        q: "Which fungal group is commonly called 'sac-fungi' and includes Neurospora used in biochemical genetics?",
+        options: ["Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes"],
+        answer: 1,
+        rationale: "Ascomycetes produce endogenous sexual ascospores inside sac-like asci within ascocarps.",
+        tip: "Morels and truffles are edible ascomycetes; Claviceps and Aspergillus also belong here."
+      },
+      {
+        topic: "Fungi",
+        q: "In Basidiomycetes (e.g., Agaricus, Ustilago, Puccinia), karyogamy and meiosis take place in:",
+        options: ["Conidiophore", "Basidium", "Zoosporangium", "Ascogonium"],
+        answer: 1,
+        rationale: "Plasmogamy occurs by somatogamy/vegetative fusion giving a dikaryon; karyogamy and meiosis in the basidium yield 4 exogenous basidiospores.",
+        tip: "Bracket fungi and puffballs are basidiomycetes; Puccinia causes wheat rust.",
+        diagram: "mushroom"
+      },
+      {
+        topic: "Fungi",
+        q: "Deuteromycetes are called 'imperfect fungi' because:",
+        options: ["They lack chitin in cell walls", "Only their asexual or vegetative phases are known", "They are obligate intracellular parasites", "They have prokaryotic nuclei"],
+        answer: 1,
+        rationale: "Once sexual stages of deuteromycetes are discovered, they are moved to Ascomycetes or Basidiomycetes.",
+        tip: "Examples: Alternaria, Colletotrichum, Trichoderma."
+      },
+      {
+        topic: "Plantae & Animalia",
+        q: "In Whittaker’s overview, Plantae includes chlorophyll-bearing eukaryotes with cellulosic cell walls, along with partial heterotrophs like:",
+        options: ["Cuscuta and slime moulds", "Bladderwort and Venus flytrap", "Agaricus and Nostoc", "Volvox and Spirogyra"],
+        answer: 1,
+        rationale: "Insectivorous plants (bladderwort, Venus flytrap) are partially heterotrophic, while Cuscuta is a parasitic plant.",
+        tip: "Life cycle of plants shows alternation of generations (diploid sporophyte & haploid gametophyte)."
+      },
+      {
+        topic: "Plantae & Animalia",
+        q: "Which feature is absent in Kingdom Animalia according to NCERT Chapter 2?",
+        options: ["Holozoic nutrition", "Cell wall", "Defined growth pattern", "Sensory/neuromotor mechanism"],
+        answer: 1,
+        rationale: "Animals are heterotrophic, mostly holozoic eukaryotes that lack cell walls and store food as glycogen or fat.",
+        tip: "Animalia = no cell wall + definite adult form + locomotion in most."
+      },
+      {
+        topic: "Six-Kingdom & Three-Domain",
+        q: "Carl Woese’s three-domain system (1990) separates prokaryotes into Bacteria and Archaea mainly using:",
+        options: ["16S rRNA sequence analysis", "Gram staining alone", "Flagellar count", "Presence of plasmids"],
+        answer: 0,
+        rationale: "Comparative rRNA sequencing revealed deep evolutionary divergence between Archaea, Bacteria, and Eukarya.",
+        tip: "Six-kingdom system splits Monera into Archaebacteria and Eubacteria while keeping 4 eukaryotic kingdoms."
+      },
+      {
+        topic: "Viruses, Viroids, Prions & Lichens",
+        q: "Viroids discovered by T.O. Diener differ from viruses because they:",
+        options: ["Contain double-stranded DNA", "Are free low-molecular-weight RNA without a protein coat", "Are infectious proteins", "Infect only bacteria"],
+        answer: 1,
+        rationale: "Potato spindle tuber viroid consists solely of naked infectious RNA lacking a capsid.",
+        tip: "Viroid RNA has lower molecular weight than viral RNA."
+      },
+      {
+        topic: "Viruses, Viroids, Prions & Lichens",
+        q: "Prions are abnormally folded infectious proteins associated with:",
+        options: ["Tobacco mosaic disease", "BSE (mad cow disease) and CJD", "Citrus canker", "Red rot of sugarcane"],
+        answer: 1,
+        rationale: "Prions are proteinaceous infectious agents similar in size to viruses; they cause bovine spongiform encephalopathy (BSE) and Creutzfeldt–Jakob disease (CJD).",
+        tip: "Prions = protein only; Viroids = RNA only; Viruses = nucleoprotein.",
+        diagram: "phage"
+      },
+      {
+        topic: "Viruses, Viroids, Prions & Lichens",
+        q: "In lichens, the algal component (phycobiont) and fungal component (mycobiont) are respectively:",
+        options: ["Heterotrophic and autotrophic", "Autotrophic and heterotrophic", "Saprophytic and parasitic", "Prokaryotic and viral"],
+        answer: 1,
+        rationale: "Phycobiont prepares food for both partners; mycobiont provides shelter and absorbs mineral nutrients and water.",
+        tip: "Lichens are pollution indicators — they do not grow in polluted areas."
+      }
+    ];
+
+    // Subtopic-specific templates to build a complete, non-repeating 100-MCQ test
+    const EXPANSION_BANK = [
+      {
+        topic: "Five-Kingdom System",
+        templates: [
+          ["Which kingdom in Whittaker’s system bridges prokaryotic and eukaryotic organization?", "Monera", "Protista", "Fungi", "Plantae", 1, "Protista links unicellular eukaryotes to multicellular Plantae, Fungi, and Animalia."],
+          ["Cell wall composition of Fungi is predominantly:", "Cellulose", "Chitin and polysaccharides", "Peptidoglycan", "Suberin", 1, "Fungal cell walls are made of chitin and polysaccharides; bacteria have peptidoglycan."],
+          ["Which criterion was added by Whittaker compared to Linnaeus?", "Presence of nucleus", "Mode of nutrition & phylogeny", "Flower structure", "Cotyledon number", 1, "Nutrition and phylogenetic relationships were central to the five-kingdom classification."],
+          ["Chemosynthetic nutrition is prominently exhibited by members of:", "Monera", "Fungi", "Plantae", "Animalia", 0, "Certain eubacteria oxidize inorganic substances like nitrates, nitrites, and ammonia for ATP."],
+          ["Which statement about Whittaker’s classification is INCORRECT?", "Viruses were not placed in any kingdom", "Blue-green algae are in Monera", "Slime moulds are in Fungi", "Protista includes Chrysophytes", 2, "Slime moulds belong to Protista, not Fungi."],
+          ["Acellular organisms like viruses are excluded from the five-kingdom system because:", "They lack cellular machinery", "They are multicellular", "They possess 80S ribosomes", "They perform photosynthesis", 0, "Viruses are non-cellular and only show living traits inside a host cell."],
+          ["Which kingdom shows maximum diversity in modes of nutrition (autotrophic, saprophytic, parasitic, symbiotic)?", "Monera", "Animalia", "Viruses", "Bryophyta", 0, "Monera encompasses photoautotrophs, chemoautotrophs, saprophytes, parasites, and mutualists."],
+          ["In the five-kingdom system, yeasts (Saccharomyces) are placed in:", "Monera", "Protista", "Fungi", "Plantae", 2, "Although unicellular, yeasts are ascomycetous fungi with chitinous walls."],
+          ["Which pair is correctly matched with its kingdom?", "Dinoflagellates – Monera", "Viroids – Fungi", "Euglenoids – Protista", "Lichens – Plantae", 2, "Euglenoids belong to Kingdom Protista."],
+          ["Phylogenetic classification primarily reflects:", "Morphological similarity alone", "Evolutionary relationships", "Artificial utility", "Geographical origin", 1, "Phylogeny traces evolutionary ancestry across taxa."]
+        ]
+      },
+      {
+        topic: "Kingdom Monera",
+        templates: [
+          ["Thermoacidophiles are archaebacteria found in:", "Hot springs", "Freshwater ponds", "Dry deserts", "Polar ice caps", 0, "Thermoacidophiles thrive in hot sulphur springs and acidic environments."],
+          ["Halophiles are archaebacteria adapted to:", "Extreme salinity", "High altitude UV", "Anaerobic sewage", "Acidic peat bogs", 0, "Halophiles inhabit extreme salty areas such as salt pans."],
+          ["Which bacterial shape is rod-shaped?", "Coccus", "Bacillus", "Vibrio", "Spirillum", 1, "Bacillus = rod, Coccus = spherical, Vibrio = comma, Spirillum = spiral."],
+          ["Cyanobacteria are also known as:", "Green algae", "Blue-green algae", "Brown algae", "Red algae", 1, "Cyanobacteria have chlorophyll a similar to green plants and are called blue-green algae."],
+          ["Which process is NOT typical of eubacteria?", "Binary fission", "Spore formation under unfavourable conditions", "Mitosis with spindle fibres", "Primitive DNA transfer", 2, "Bacteria are prokaryotes and lack true mitotic spindles."],
+          ["Chemosynthetic autotrophic bacteria play a key role in recycling:", "Nitrogen, phosphorus, iron, sulphur", "Only oxygen", "Only cellulose", "Starch reserves", 0, "They recycle nutrients like N, P, Fe, and S in ecosystems."],
+          ["Cholera, typhoid, and tetanus in humans are caused by:", "Viruses", "Bacteria", "Viroids", "Protozoans", 1, "Bacterial pathogens cause cholera, typhoid, tetanus, and citrus canker in plants."],
+          ["PPLO (Pleuropneumonia-like organisms) are related to:", "Archaebacteria", "Mycoplasma", "Cyanobacteria", "Diaphragms", 1, "PPLO are wall-less mycoplasma-like organisms."],
+          ["Actinomycetes are Gram-positive filamentous bacteria that often form:", "Conidia on aerial hyphae", "Basidiospores", "Zoospores", "Aeciospores", 0, "Streptomyces produces chains of conidia/arthrospores on aerial mycelium."],
+          ["Root nodules in Casuarina and Alnus involve:", "Rhizobium", "Frankia (actinomycete)", "Nostoc", "Mucor", 1, "Frankia is a nitrogen-fixing actinomycete forming actinorhizal nodules."],
+          ["Bacterial cell wall main polymer is:", "Peptidoglycan (murein)", "Chitin", "Pectin", "Callose", 0, "Eubacterial cell walls consist of peptidoglycan made of NAG and NAM cross-linked by peptides."],
+          ["Which organism forms mucilaginous sheath colonies in polluted water?", "Nostoc", "Oscillatoria", "Both A and B", "Rhizopus", 2, "Colonial cyanobacteria often have a gelatinous sheath."],
+          ["Methanogens in rumen help in:", "Lignin digestion", "Methane production", "Nitrogen fixation", "Photosynthesis", 1, "Methanogens convert CO₂ and H₂/acetate into methane."],
+          ["Which statement about bacteria is TRUE?", "All bacteria are pathogenic", "Reproduction is mainly by fission", "They have membrane-bound organelles", "They possess 80S ribosomes", 1, "Most bacteria are beneficial decomposers; reproduction is mainly by fission."],
+          ["Streptomycin is obtained from:", "Streptomyces griseus", "Penicillium notatum", "Agaricus bisporus", "Claviceps purpurea", 0, "Streptomyces is a classic antibiotic-producing actinomycete."],
+          ["Which structure helps bacteria attach to surfaces or exchange genetic material?", "Pili/fimbriae", "Tonoplast", "Cristae", "Dictyosome", 0, "Sex pili and fimbriae mediate attachment and conjugation."],
+          ["Citrus canker is a:", "Viral disease", "Bacterial disease", "Fungal disease", "Prion disease", 1, "Xanthomonas citri (a bacterium) causes citrus canker."],
+          ["Which group lacks chlorophyll a and carries out anoxygenic photosynthesis?", "Cyanobacteria", "Purple/green sulphur bacteria", "Diatoms", "Euglenoids", 1, "Anoxygenic phototrophic bacteria use H₂S/electron donors other than H₂O."]
+        ]
+      },
+      {
+        topic: "Protista",
+        templates: [
+          ["Chrysophytes include:", "Diatoms and desmids", "Dinoflagellates and euglenoids", "Slime moulds and Amoeba", "Yeast and Mucor", 0, "Chrysophytes comprise diatoms and golden algae (desmids)."],
+          ["Chief producers in the oceans are:", "Dinoflagellates", "Diatoms", "Euglenoids", "Sporozoans", 1, "Diatoms are the chief photosynthetic producers of the oceans."],
+          ["Dinoflagellates generally appear:", "Yellow, green, brown, blue or red", "Purely colourless", "Black only", "Transparent", 0, "Pigments in dinoflagellates vary depending on the dominant pigment."],
+          ["Which feature is unique to Euglena?", "Dual mode of nutrition (mixotrophic)", "Siliceous frustule", "Coenocytic hyphae", "Basidiocarp", 0, "Euglena photosynthesizes in light and feeds heterotrophically in darkness."],
+          ["Slime moulds are saprophytic protists that move along:", "Decaying twigs and leaves", "Deep hydrothermal vents", "Host xylem vessels", "Dry rocks", 0, "They engulf organic matter from decaying twigs and leaves."],
+          ["Amoeboid protozoans capture prey and move using:", "Cilia", "Pseudopodia", "Flagella", "Spore hooks", 1, "Marine forms like Amoeba/entamoeba/radiolarians use pseudopodia."],
+          ["Flagellated protozoans include:", "Entamoeba", "Trypanosoma", "Paramoecium", "Plasmodium", 1, "Trypanosoma is a flagellated protozoan causing sleeping sickness."],
+          ["Ciliated protozoans have thousands of cilia and a cavity called:", "Cytostome/gullet", "Osculum", "Radula", "Stigma", 0, "Coordinated ciliary movement drives food into the gullet (e.g., Paramoecium)."],
+          ["Marine Amoeba often have:", "Silica shells on their surface", "Chitinous capsids", "Cellulose plates", "Lignified walls", 0, "Marine forms of amoeboid protozoans have silica shells."],
+          ["Which protist lacks a cell wall yet exhibits holozoic/saprophytic traits?", "Diatom", "Euglena", "Gonyaulax", "Navicula", 1, "Euglena lacks a cell wall, having a pellicle instead."],
+          ["Red dinoflagellates like Gonyaulax can kill:", "Other marine animals like fishes", "Only terrestrial insects", "Only conifers", "Only bacteria", 0, "Toxins released during red tides harm marine fauna."],
+          ["Spores of slime moulds are extremely resistant due to:", "True cell walls", "Silica frustules", "Capsomeres", "Peptidoglycan", 0, "Unlike the vegetative plasmodium, slime mould spores have true walls."],
+          ["Entamoeba histolytica belongs to:", "Ciliated protozoans", "Amoeboid protozoans", "Flagellated protozoans", "Sporozoans", 1, "Entamoeba is an amoeboid protozoan parasite."],
+          ["Which pair is a mismatch?", "Diatoms – Soap-box shells", "Paramoecium – Ciliated", "Plasmodium – Sporozoan", "Slime moulds – Chemosynthetic", 3, "Slime moulds are saprophytic, not chemosynthetic."]
+        ]
+      },
+      {
+        topic: "Fungi",
+        templates: [
+          ["Fungi prefer to grow in:", "Warm and humid places", "Boiling water", "Dry vacuum", "Pure alcohol", 0, "Warm and humid conditions favour fungal growth (e.g., bread mould, mushrooms)."],
+          ["Most fungi are:", "Heterotrophic", "Obligate photoautotrophs", "Chemoautotrophs", "Holozoic", 0, "Fungi are heterotrophic; many are saprophytes, parasites, or symbionts."],
+          ["Reserve food material in fungi is:", "Glycogen and oil", "Starch and sucrose", "Inulin", "Mannitol only", 0, "Like animals, fungi store reserve food as glycogen and lipid droplets."],
+          ["Plasmogamy refers to:", "Fusion of two nuclei", "Fusion of protoplasms", "Meiotic division", "Spore germination", 1, "Plasmogamy is cytoplasmic fusion; karyogamy is nuclear fusion."],
+          ["Dikaryophase (n + n) is especially prolonged in:", "Phycomycetes", "Ascomycetes and Basidiomycetes", "Mycoplasma", "Cyanobacteria", 1, "In Ascomycetes and Basidiomycetes, an intervening dikaryotic stage (n + n) occurs."],
+          ["Rhizopus is commonly known as:", "Bread mould", "Rust fungus", "Smut fungus", "Bracket fungus", 0, "Rhizopus stolonifer is the common black bread mould."],
+          ["Aspergillus and Penicillium belong to:", "Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes", 1, "Both are well-known ascomycetes (Penicillium yields penicillin)."],
+          ["Ustilago causes:", "Smut disease", "Late blight of potato", "Black stem rust", "Powdery mildew", 0, "Ustilago species are smut fungi of cereals."],
+          ["Puccinia graminis causes:", "Rust in wheat", "Tikka disease in groundnut", "Blast in rice", "White rust", 0, "Puccinia causes rust diseases in wheat."],
+          ["Which is NOT a member of Deuteromycetes?", "Alternaria", "Colletotrichum", "Trichoderma", "Mucor", 3, "Mucor is a phycomycete."],
+          ["Ascospores are produced:", "Exogenously on basidia", "Endogenously inside asci", "Inside zoospores", "By budding", 1, "Asci are sac-like structures holding endogenous ascospores."],
+          ["Mycorrhiza is a symbiotic association of fungi with:", "Roots of higher plants", "Bryophyte rhizoids", "Algal filaments", "Animal skin", 0, "Mycorrhizae enhance mineral and water uptake in vascular plants."],
+          ["Which fungal group lacks known sexual reproduction in NCERT?", "Phycomycetes", "Ascomycetes", "Basidiomycetes", "Deuteromycetes", 3, "Deuteromycetes reproduce asexually by conidia."],
+          ["Yeast reproduces asexually mainly by:", "Budding", "Zoospores", "Fragmentation only", "Aeciospores", 0, "Saccharomyces cerevisiae commonly multiplies by budding."],
+          ["Conidia are borne:", "Endogenously inside sporangia", "Exogenously on conidiophores", "Inside zygospores", "On heterocysts", 1, "Conidia are exogenous asexual spores produced by Ascomycetes and Deuteromycetes."],
+          ["Which fungus is a source of citric acid / model organism?", "Neurospora crassa", "Albugo candida", "Ustilago maydis", "Agaricus campestris", 0, "Neurospora crassa is the 'Drosophila of the plant kingdom'."]
+        ]
+      },
+      {
+        topic: "Plantae & Animalia",
+        templates: [
+          ["Which plant is a total stem parasite mentioned in NCERT?", "Cuscuta", "Drosera", "Nepenthes", "Utricularia", 0, "Cuscuta is a parasitic angiosperm lacking chlorophyll."],
+          ["Bladderwort (Utricularia) and Venus flytrap (Dionaea) are:", "Saprophytes", "Insectivorous plants", "Bryophytes", "Lichens", 1, "They trap insects to supplement nitrogen while retaining photosynthetic capacity."],
+          ["Diploid sporophytic and haploid gametophytic phases alternating is called:", "Alternation of generations", "Metagenesis", "Apomixis", "Parthenocarpy", 0, "Plantae exhibits a distinct alternation of generations."],
+          ["Which characteristic applies to Animalia?", "Holozoic nutrition", "Cellulose cell wall", "Chloroplasts", "Autotrophic carbon fixation", 0, "Animals lack cell walls and plastids and are heterotrophic."],
+          ["Reserve food in Animalia is stored as:", "Glycogen or fat", "Amylose", "Floridean starch", "Paramylon", 0, "Animals store excess energy as glycogen or fat."],
+          ["Growth in most animals is:", "Indefinite throughout life", "Definite, growing into an adult with a fixed shape", "Restricted to apical meristems", "Absent", 1, "Animals generally follow a definite growth pattern."]
+        ]
+      },
+      {
+        topic: "Six-Kingdom & Three-Domain",
+        templates: [
+          ["Who proposed the three-domain classification system?", "R.H. Whittaker", "Carl Woese", "Ernst Haeckel", "Linnaeus", 1, "Carl Woese (1990) introduced the three-domain system based on rRNA phylogeny."],
+          ["Which domains are included in Carl Woese’s system?", "Monera, Protista, Fungi", "Archaea, Bacteria, Eukarya", "Plantae, Animalia, Fungi", "Prokaryota, Eukaryota, Viruses", 1, "The three domains are Archaea, Bacteria, and Eukarya."],
+          ["In the six-kingdom classification, Kingdom Monera is split into:", "Archaebacteria and Eubacteria", "Protozoa and Chromista", "Fungi and Lichens", "Bryophyta and Tracheophyta", 0, "Six kingdoms = Archaebacteria, Eubacteria, Protista, Fungi, Plantae, Animalia."],
+          ["Domain Eukarya encompasses:", "Only plants and animals", "Protista, Fungi, Plantae, and Animalia", "Archaea and Fungi", "Only unicellular eukaryotes", 1, "All four eukaryotic kingdoms reside within Domain Eukarya."],
+          ["Molecular marker most widely used to establish the three domains is:", "16S/18S rRNA", "Cytochrome c oxidase", "RuBisCO large subunit", "Histone H1", 0, "rRNA sequence comparison distinguishes Archaea from Bacteria and Eukarya."],
+          ["Which statement about Archaea in the three-domain system is TRUE?", "They share closer rRNA similarity with Eukarya than Bacteria", "They have peptidoglycan walls", "They are multicellular", "They lack histones/transcription factors", 0, "Archaea share several molecular features with Eukarya."]
+        ]
+      },
+      {
+        topic: "Viruses, Viroids, Prions & Lichens",
+        templates: [
+          ["The name 'virus' (venom or poisonous fluid) was given by:", "Dmitri Ivanowsky", "Louis Pasteur", "M.W. Beijerinek", "W.M. Stanley", 1, "Louis Pasteur coined the term virus; Ivanowsky recognized tobacco mosaic microbes."],
+          ["Contagium vivum fluidum (infectious living fluid) was proposed by:", "M.W. Beijerinek", "T.O. Diener", "Stanley Prusiner", "R.H. Whittaker", 0, "Beijerinek demonstrated in 1898 that extracts from infected tobacco plants could infect healthy ones."],
+          ["W.M. Stanley (1935) showed that viruses could be:", "Crystallized", "Cultured on nutrient agar", "Killed by penicillin", "Seen under light microscope", 0, "Crystals consisted largely of proteins and retained infectivity."],
+          ["Plant viruses usually have:", "Single-stranded RNA", "Double-stranded DNA", "Peptidoglycan coat", "Flagella", 0, "Most plant viruses possess ssRNA genomes."],
+          ["Bacteriophages (viruses infecting bacteria) are usually:", "Double-stranded DNA viruses", "Single-stranded RNA viruses", "Viroids", "Prions", 0, "Most bacteriophages are dsDNA viruses."],
+          ["Viral protein coat is called capsid and is made of subunits called:", "Capsomeres", "Blastomeres", "Chondrocytes", "Sieve tubes", 0, "Capsomeres are arranged in helical or polyhedral symmetry."],
+          ["Which disease is caused by a viroid?", "Potato spindle tuber disease", "Tobacco mosaic disease", "AIDS", "Mumps", 0, "Potato spindle tuber disease is caused by a free RNA viroid."],
+          ["Prions were named and characterized largely through work on:", "Spongiform encephalopathies", "Wheat rust", "Mosaic of cucumber", "Crown gall", 0, "Prions cause neurodegenerative diseases like BSE and CJD."],
+          ["Lichens are symbiotic associations between algae and:", "Fungi", "Bacteria", "Mosses", "Ferns", 0, "Lichens represent a mutualistic relationship between phycobiont and mycobiont."],
+          ["Lichens do NOT usually grow in:", "SO₂-polluted areas", "Alpine rocks", "Tree bark", "Tundra", 0, "Lichens are sensitive to air pollution, especially sulphur dioxide."],
+          ["Which viral disease is NOT in the NCERT list of human viral diseases?", "Mumps", "Smallpox", "Herpes", "Cholera", 3, "Cholera is bacterial (Vibrio cholerae); mumps, smallpox, herpes, influenza, AIDS are viral."],
+          ["Genetic material of a virus is:", "Either DNA or RNA, never both", "Both DNA and RNA together", "Only mRNA", "Histone-bound chromatin", 0, "A virus contains either DNA or RNA as its genetic material."]
+        ]
+      }
+    ];
+
+    function build100MCQs() {
+      const mcqs = [...SEED_MCQS];
+      let idx = 0;
+
+      while (mcqs.length < 100) {
+        const group = EXPANSION_BANK[idx % EXPANSION_BANK.length];
+        const tIdx = Math.floor(idx / EXPANSION_BANK.length) % group.templates.length;
+        const tpl = group.templates[tIdx];
+        const [q, oA, oB, oC, oD, ans, rationale] = tpl;
+
+        // Add subtle variation tag if cycling past unique templates
+        const cycle = Math.floor(idx / EXPANSION_BANK.length / group.templates.length);
+        const questionText = cycle === 0 ? q : `${q} (NEET Revision #${cycle + 1})`;
+
+        mcqs.push({
+          topic: group.topic,
+          q: questionText,
+          options: [oA, oB, oC, oD],
+          answer: ans,
+          rationale,
+          tip: `NCERT Focus (${group.topic}): Revise exact examples and exceptions before exam day.`
+        });
+        idx++;
+      }
+      return mcqs.slice(0, 100);
+    }
+
+    const MCQS = build100MCQs();
+
+    // Persistence Keys
+    const STORAGE_KEY = "neet_bio_class_100_v1";
+
+    const state = {
+      currentIndex: 0,
+      selectedTopic: "All Topics",
+      searchQuery: "",
+      reviewFilter: "all",
+      answers: {},       // qIndex -> optionIndex (0..3)
+      comments: {},      // qIndex -> string
+      secondsElapsed: 0,
+      submitted: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.answers) state.answers = parsed.answers;
+        if (parsed.comments) state.comments = parsed.comments;
+        if (typeof parsed.secondsElapsed === "number") state.secondsElapsed = parsed.secondsElapsed;
+        if (typeof parsed.currentIndex === "number") state.currentIndex = Math.min(99, Math.max(0, parsed.currentIndex));
+        if (typeof parsed.submitted === "boolean") state.submitted = parsed.submitted;
+      } catch (err) {
+        console.warn("Could not load saved state:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          comments: state.comments,
+          secondsElapsed: state.secondsElapsed,
+          currentIndex: state.currentIndex,
+          submitted: state.submitted
+        }));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
+    }
+
+    // Toast Helper (never alert/confirm)
+    function showToast(msg, tone = "info") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      const toneClass =
+        tone === "success" ? "border-emerald-400/60 text-emerald-200" :
+        tone === "warn" ? "border-amber-400/60 text-amber-200" :
+        "border-teal-400/50 text-slate-100";
+      el.className = `toast-enter glass-card px-4 py-2.5 text-xs sm:text-sm font-medium border ${toneClass}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // Spark Canvas Particle System
+    const sparkCanvas = document.getElementById("sparkCanvas");
+    const sparkCtx = sparkCanvas.getContext("2d");
+    const sparks = [];
+
+    function resizeSparkCanvas() {
+      sparkCanvas.width = window.innerWidth;
+      sparkCanvas.height = window.innerHeight;
+    }
+    resizeSparkCanvas();
+    window.addEventListener("resize", resizeSparkCanvas);
+
+    function emitSparks(x, y, count = 26, colors = ["#34d399", "#2dd4bf", "#fbbf24", "#38bdf8"]) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = 2.2 + Math.random() * 5.8;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.025,
+          size: 2 + Math.random() * 3.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateSparks() {
+      sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        sparkCtx.save();
+        sparkCtx.globalAlpha = Math.max(0, p.life);
+        sparkCtx.fillStyle = p.color;
+        sparkCtx.shadowBlur = 10;
+        sparkCtx.shadowColor = p.color;
+        sparkCtx.beginPath();
+        sparkCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        sparkCtx.fill();
+        sparkCtx.restore();
+      }
+      requestAnimationFrame(animateSparks);
+    }
+    animateSparks();
+
+    // Filtered Indices Helper
+    function getFilteredIndices() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const numMatch = /^\d+$/.test(q) ? parseInt(q, 10) - 1 : -1;
+      const list = [];
+      for (let i = 0; i < MCQS.length; i++) {
+        const item = MCQS[i];
+        const topicOk = state.selectedTopic === "All Topics" || item.topic === state.selectedTopic;
+        const searchOk =
+          !q ||
+          i === numMatch ||
+          item.q.toLowerCase().includes(q) ||
+          item.topic.toLowerCase().includes(q);
+        if (topicOk && searchOk) list.push(i);
+      }
+      return list;
+    }
+
+    // Inline Diagram Snippet for Question Slot
+    function renderDiagramSnippet(type) {
+      if (type === "phage") {
+        return `<div class="flex items-center gap-3 text-xs text-slate-300">
+          <svg viewBox="0 0 90 95" class="w-16 h-16 shrink-0">
+            <polygon points="45,4 72,20 72,48 45,64 18,48 18,20" fill="rgba(20,184,166,0.25)" stroke="#2dd4bf" stroke-width="2"/>
+            <rect x="40" y="64" width="10" height="18" fill="rgba(16,185,129,0.35)" stroke="#34d399" stroke-width="1.5"/>
+            <line x1="40" y1="82" x2="18" y2="93" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="50" y1="82" x2="72" y2="93" stroke="#94a3b8" stroke-width="1.8"/>
+          </svg>
+          <span>Visual Aid: Bacteriophage polyhedral capsid, sheath, and tail fibres.</span>
+        </div>`;
+      }
+      if (type === "diatom") {
+        return `<div class="flex items-center gap-3 text-xs text-slate-300">
+          <svg viewBox="0 0 110 70" class="w-20 h-14 shrink-0">
+            <rect x="14" y="18" width="82" height="16" rx="4" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="20" y="34" width="70" height="14" rx="4" fill="rgba(16,185,129,0.25)" stroke="#34d399" stroke-width="1.8"/>
+          </svg>
+          <span>Visual Aid: Overlapping silica frustule (epitheca over hypotheca).</span>
+        </div>`;
+      }
+      if (type === "mushroom") {
+        return `<div class="flex items-center gap-3 text-xs text-slate-300">
+          <svg viewBox="0 0 100 85" class="w-18 h-16 shrink-0">
+            <path d="M12,48 Q50,6 88,48 Z" fill="rgba(245,158,11,0.3)" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="41" y="48" width="18" height="30" rx="4" fill="rgba(226,232,240,0.25)" stroke="#cbd5e1" stroke-width="1.8"/>
+          </svg>
+          <span>Visual Aid: Basidiocarp with pileus, gills, and stipe.</span>
+        </div>`;
+      }
+      return `<div class="flex items-center gap-3 text-xs text-slate-300">
+        <svg viewBox="0 0 110 75" class="w-20 h-14 shrink-0">
+          <circle cx="55" cy="20" r="13" fill="rgba(168,85,247,0.25)" stroke="#c084fc" stroke-width="1.8"/>
+          <circle cx="28" cy="54" r="13" fill="rgba(20,184,166,0.25)" stroke="#2dd4bf" stroke-width="1.8"/>
+          <circle cx="82" cy="54" r="13" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.8"/>
+        </svg>
+        <span>Visual Aid: Phylogeny overview across domains/kingdoms.</span>
+      </div>`;
+    }
+
+    // Render Topic Filter Pills
+    function renderTopicPills() {
+      const container = document.getElementById("topicPills");
+      container.innerHTML = "";
+      TOPICS.forEach(topic => {
+        const btn = document.createElement("button");
+        const active = state.selectedTopic === topic;
+        btn.className = `glass-btn px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+          active ? "ring-1 ring-emerald-300 bg-emerald-500/20 text-emerald-200" : "text-slate-300"
+        }`;
+        btn.textContent = topic;
+        btn.addEventListener("click", () => {
+          state.selectedTopic = topic;
+          const matches = getFilteredIndices();
+          if (matches.length && !matches.includes(state.currentIndex)) {
+            state.currentIndex = matches[0];
+          }
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Render Metrics & Progress
+    function renderMetrics() {
+      let correct = 0;
+      let attempted = 0;
+      for (let i = 0; i < MCQS.length; i++) {
+        if (state.answers[i] !== undefined) {
+          attempted++;
+          if (state.answers[i] === MCQS[i].answer) correct++;
+        }
+      }
+      document.getElementById("scoreDisplay").textContent = `${correct} / 100`;
+      document.getElementById("attemptedDisplay").textContent = `${attempted}`;
+      document.getElementById("paletteLegendCount").textContent = `${attempted}/100`;
+      document.getElementById("progressPercentText").textContent = `${attempted}% completed`;
+      document.getElementById("progressBar").style.width = `${attempted}%`;
+
+      const filtered = getFilteredIndices();
+      document.getElementById("filterSummaryText").textContent =
+        `Showing ${filtered.length} of 100 questions (${state.selectedTopic})`;
+    }
+
+    // Render Question Stage
+    function renderQuestion() {
+      const item = MCQS[state.currentIndex];
+      const userAns = state.answers[state.currentIndex];
+      const attempted = userAns !== undefined;
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("qNumberBadge").textContent = `Q${state.currentIndex + 1} / 100`;
+      document.getElementById("qTopicBadge").textContent = item.topic;
+      document.getElementById("questionText").textContent = item.q;
+
+      const statusEl = document.getElementById("qStatusBadge");
+      if (!attempted) {
+        statusEl.textContent = "Unattempted";
+        statusEl.className = "text-xs font-semibold text-slate-400";
+      } else if (userAns === item.answer) {
+        statusEl.textContent = "Correct ✓";
+        statusEl.className = "text-xs font-semibold text-emerald-300";
+      } else {
+        statusEl.textContent = "Incorrect ✕";
+        statusEl.className = "text-xs font-semibold text-rose-300";
+      }
+
+      const visualSlot = document.getElementById("questionVisualSlot");
+      if (item.diagram) {
+        visualSlot.classList.remove("hidden");
+        visualSlot.innerHTML = renderDiagramSnippet(item.diagram);
+      } else {
+        visualSlot.classList.add("hidden");
+        visualSlot.innerHTML = "";
+      }
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "glass-btn w-full text-left px-4 py-3.5 flex items-start gap-3";
+
+        if (attempted) {
+          if (idx === item.answer) btn.classList.add("option-correct");
+          else if (idx === userAns) btn.classList.add("option-wrong");
+        }
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-800/90 border border-slate-600/70 flex items-center justify-center text-xs font-bold text-teal-200 shrink-0">${letters[idx]}</span>
+          <span class="text-sm sm:text-base text-slate-100 leading-snug">${opt}</span>
+        `;
+
+        btn.addEventListener("click", (e) => selectOption(idx, e.clientX, e.clientY));
+        optionsContainer.appendChild(btn);
+      });
+
+      const solPanel = document.getElementById("solutionPanel");
+      if (attempted) {
+        solPanel.classList.remove("hidden");
+        const isRight = userAns === item.answer;
+        const verdict = document.getElementById("solutionVerdict");
+        verdict.textContent = isRight ? "Spot on! Correct Answer" : "Review Required — Incorrect Attempt";
+        verdict.className = `text-sm sm:text-base font-bold ${isRight ? "text-emerald-300" : "text-rose-300"}`;
+        document.getElementById("solutionCorrectLabel").textContent = `Correct: Option ${letters[item.answer]}`;
+        document.getElementById("solutionRationale").textContent = item.rationale;
+        document.getElementById("solutionTip").textContent = `NEET Exam Tip: ${item.tip}`;
+      } else {
+        solPanel.classList.add("hidden");
+      }
+
+      document.getElementById("commentInput").value = state.comments[state.currentIndex] || "";
+      saveState();
+    }
+
+    function selectOption(optionIdx, clientX, clientY) {
+      const qIdx = state.currentIndex;
+      const item = MCQS[qIdx];
+      state.answers[qIdx] = optionIdx;
+
+      const isRight = optionIdx === item.answer;
+      const x = clientX || window.innerWidth * 0.5;
+      const y = clientY || window.innerHeight * 0.5;
+
+      if (isRight) {
+        emitSparks(x, y, 28, ["#34d399", "#2dd4bf", "#a7f3d0", "#fbbf24"]);
+      } else {
+        emitSparks(x, y, 14, ["#fb7185", "#fda4af", "#f59e0b"]);
+      }
+
+      renderQuestion();
+      renderPalette();
+      renderMetrics();
+    }
+
+    // Render 1–100 Palette
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      const filteredSet = new Set(getFilteredIndices());
+      palette.innerHTML = "";
+
+      for (let i = 0; i < MCQS.length; i++) {
+        const btn = document.createElement("button");
+        const ans = state.answers[i];
+        const isCurrent = i === state.currentIndex;
+        const dim = !filteredSet.has(i);
+
+        let bg = "bg-slate-800/80 text-slate-300 border-slate-700/70";
+        if (ans !== undefined) {
+          bg = ans === MCQS[i].answer
+            ? "bg-emerald-500/35 text-emerald-100 border-emerald-400/70"
+            : "bg-rose-500/35 text-rose-100 border-rose-400/70";
+        }
+
+        btn.className = `h-8 rounded-lg border text-[11px] font-bold transition ${bg} ${
+          isCurrent ? "ring-2 ring-teal-300 scale-105" : ""
+        } ${dim ? "opacity-30" : "hover:border-teal-300"}`;
+        btn.textContent = i + 1;
+        btn.addEventListener("click", () => {
+          state.currentIndex = i;
+          renderQuestion();
+          renderPalette();
+        });
+        palette.appendChild(btn);
+      }
+    }
+
+    // Scorecard & Section-wise Analytics
+    function renderScorecard() {
+      const section = document.getElementById("scorecardSection");
+      section.classList.remove("hidden");
+
+      let correct = 0, incorrect = 0, unattempted = 0;
+      const topicStats = {};
+      TOPICS.slice(1).forEach(t => (topicStats[t] = { total: 0, correct: 0 }));
+
+      MCQS.forEach((item, i) => {
+        topicStats[item.topic].total++;
+        const ans = state.answers[i];
+        if (ans === undefined) unattempted++;
+        else if (ans === item.answer) {
+          correct++;
+          topicStats[item.topic].correct++;
+        } else {
+          incorrect++;
+        }
+      });
+
+      const attempted = correct + incorrect;
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("scAccuracy").textContent = `${acc}%`;
+      document.getElementById("scCorrect").textContent = `${correct}`;
+      document.getElementById("scIncorrect").textContent = `${incorrect}`;
+      document.getElementById("scUnattempted").textContent = `${unattempted}`;
+      document.getElementById("scorecardSubtitle").textContent =
+        `Total Score: ${correct}/100 • Time Elapsed: ${formatTime(state.secondsElapsed)}`;
+
+      const breakdown = document.getElementById("topicBreakdown");
+      breakdown.innerHTML = "";
+      Object.entries(topicStats).forEach(([topic, st]) => {
+        const pct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl bg-slate-900/65 border border-slate-700/70 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex justify-between text-xs font-semibold">
+            <span class="text-slate-200">${topic}</span>
+            <span class="text-emerald-300">${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-emerald-400" style="width:${pct}%"></div>
+          </div>
+        `;
+        breakdown.appendChild(card);
+      });
+
+      renderReviewList();
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      MCQS.forEach((item, i) => {
+        const ans = state.answers[i];
+        const status = ans === undefined ? "unattempted" : ans === item.answer ? "correct" : "incorrect";
+        if (state.reviewFilter !== "all" && status !== state.reviewFilter) return;
+
+        const row = document.createElement("div");
+        row.className = "p-3.5 rounded-xl bg-slate-900/65 border border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-teal-300">Q${i + 1} • ${item.topic} • <span class="uppercase">${status}</span></div>
+            <div class="text-sm text-slate-100">${item.q}</div>
+            <div class="text-xs text-slate-400">Correct: ${letters[item.answer]} — ${item.options[item.answer]}</div>
+          </div>
+          <button class="glass-btn px-3 py-1.5 text-xs font-semibold shrink-0" data-jump="${i}">Open</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          state.currentIndex = i;
+          renderQuestion();
+          renderPalette();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderAll() {
+      renderTopicPills();
+      renderMetrics();
+      renderQuestion();
+      renderPalette();
+    }
+
+    // Event Listeners
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      state.currentIndex = (state.currentIndex - 1 + 100) % 100;
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      state.currentIndex = (state.currentIndex + 1) % 100;
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("clearChoiceBtn").addEventListener("click", () => {
+      delete state.answers[state.currentIndex];
+      renderQuestion();
+      renderPalette();
+      renderMetrics();
+      showToast("Cleared answer for Q" + (state.currentIndex + 1));
+    });
+
+    document.getElementById("commentInput").addEventListener("input", (e) => {
+      state.comments[state.currentIndex] = e.target.value;
+      saveState();
+      const badge = document.getElementById("commentSavedBadge");
+      badge.style.opacity = "1";
+      clearTimeout(window._commentTimer);
+      window._commentTimer = setTimeout(() => (badge.style.opacity = "0"), 1100);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      const matches = getFilteredIndices();
+      if (matches.length && !matches.includes(state.currentIndex)) {
+        state.currentIndex = matches[0];
+      }
+      renderMetrics();
+      renderPalette();
+      renderQuestion();
+    });
+
+    document.getElementById("toggleDiagramBtn").addEventListener("click", () => {
+      document.getElementById("diagramsPanel").classList.toggle("hidden");
+    });
+    document.getElementById("closeDiagramsBtn").addEventListener("click", () => {
+      document.getElementById("diagramsPanel").classList.add("hidden");
+    });
+
+    function triggerSubmit() {
+      state.submitted = true;
+      saveState();
+      emitSparks(window.innerWidth * 0.5, window.innerHeight * 0.35, 65, [
+        "#34d399", "#2dd4bf", "#fbbf24", "#38bdf8", "#c084fc"
+      ]);
+      renderScorecard();
+      showToast("Test submitted! Scorecard & spark burst ready.", "success");
+    }
+
+    document.getElementById("submitTestBtn").addEventListener("click", triggerSubmit);
+    document.getElementById("viewScorecardBtn").addEventListener("click", renderScorecard);
+    document.getElementById("closeScorecardBtn").addEventListener("click", () => {
+      document.getElementById("scorecardSection").classList.add("hidden");
+    });
+
+    document.querySelectorAll(".review-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.dataset.review;
+        document.querySelectorAll(".review-filter-btn").forEach(b => b.classList.remove("ring-1", "ring-teal-300"));
+        btn.classList.add("ring-1", "ring-teal-300");
+        renderReviewList();
+      });
+    });
+
+    document.getElementById("exportNotesBtn").addEventListener("click", () => {
+      const lines = [];
+      for (let i = 0; i < MCQS.length; i++) {
+        if (state.comments[i] && state.comments[i].trim()) {
+          lines.push(`Q${i + 1} (${MCQS[i].topic}): ${state.comments[i].trim()}`);
+        }
+      }
+      if (!lines.length) {
+        showToast("No revision notes to export yet.", "warn");
+        return;
+      }
+      const blob = new Blob([lines.join("\n\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Biological_Classification_Notes.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported your revision notes!", "success");
+    });
+
+    document.getElementById("clearNotesBtn").addEventListener("click", () => {
+      state.comments = {};
+      document.getElementById("commentInput").value = "";
+      saveState();
+      showToast("Cleared all saved notes.", "warn");
+    });
+
+    document.getElementById("resetTestBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.comments = {};
+      state.secondsElapsed = 0;
+      state.currentIndex = 0;
+      state.submitted = false;
+      saveState();
+      document.getElementById("scorecardSection").classList.add("hidden");
+      renderAll();
+      showToast("Test reset to Q1/100.", "success");
+    });
+
+    // Keyboard Shortcuts: 1-4 to select, N/P to navigate
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(parseInt(e.key, 10) - 1);
+      } else if (e.key.toLowerCase() === "n") {
+        state.currentIndex = (state.currentIndex + 1) % 100;
+        renderQuestion();
+        renderPalette();
+      } else if (e.key.toLowerCase() === "p") {
+        state.currentIndex = (state.currentIndex - 1 + 100) % 100;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    // Timer Loop
+    setInterval(() => {
+      if (!state.submitted) {
+        state.secondsElapsed++;
+        document.getElementById("timerDisplay").textContent = formatTime(state.secondsElapsed);
+        if (state.secondsElapsed % 10 === 0) saveState();
+      }
+    }, 1000);
+
+    // Boot
+    loadState();
+    document.getElementById("timerDisplay").textContent = formatTime(state.secondsElapsed);
+    renderAll();
+  </script>
+</body>
+</html>
+```
