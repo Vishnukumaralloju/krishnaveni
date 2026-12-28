@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSBIE Botany Practical Designer</title>
+    <style>
+        :root { --ts-blue: #1a237e; --ts-gold: #c5a059; }
+        body { font-family: 'Times New Roman', Times, serif; margin: 0; padding: 20px; background-color: #e9ecef; }
+        
+        /* Home Page UI */
+        #home-page { max-width: 850px; margin: 20px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .main-title { color: var(--ts-blue); font-size: 28pt; font-weight: bold; text-align: center; margin-bottom: 5px; }
+        .subtitle { text-align: center; font-size: 16pt; font-style: italic; color: #555; margin-bottom: 30px; }
+        
+        .input-form { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; background: #f8f9fa; padding: 25px; border-radius: 10px; border: 1px solid #ddd; }
+        .full { grid-column: span 3; }
+        label { font-weight: bold; color: #333; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 2px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; }
+        
+        .btn-generate { width: 100%; padding: 15px; margin-top: 20px; background: var(--ts-blue); color: white; border: none; font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .btn-generate:hover { background: #000051; }
+
+        /* Reference Table */
+        .ref-table { margin-top: 30px; font-size: 10pt; height: 200px; overflow-y: scroll; border: 1px solid #eee; padding: 10px; background: #fff; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #eee; position: sticky; top: 0; }
+
+        /* A4 Paper Styles */
+        #paper-container { display: none; width: 210mm; min-height: 297mm; padding: 20mm; margin: 0 auto; background: white; box-sizing: border-box; color: black; }
+        .header-center { text-align: center; font-weight: bold; }
+        .title-lg { font-size: 18pt; }
+        .title-md { font-size: 14pt; margin-top: 5px; }
+        .meta-container { margin-top: 20px; font-weight: bold; }
+        .meta-row { display: flex; justify-content: space-between; }
+        hr { border: 0; border-top: 1.5px solid black; margin: 10px 0; }
+
+        .section { margin-top: 25px; position: relative; clear: both; }
+        .marks-right { float: right; font-weight: bold; }
+        .sec-head { font-weight: bold; text-decoration: underline; margin-bottom: 10px; }
+        .q-body { text-align: justify; line-height: 1.5; font-size: 12pt; }
+        .sub-list { margin: 10px 0 0 40px; }
+
+        @media print {
+            body { background: none; padding: 0; }
+            #home-page, #print-nav { display: none; }
+            #paper-container { display: block; margin: 0; box-shadow: none; width: 210mm; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="home-page">
+    <div class="main-title">Telangana BIE Practicals</div>
+    <div class="subtitle">automatic question paper designer</div>
+    
+    <div class="input-form">
+        <div class="full">
+            <label>Enter 8 Question Numbers (Separated by commas)</label>
+            <input type="text" id="qNumbers" placeholder="Example: 1, 4, 16, 9, 23, 31, 35, 39">
+            <small style="color: #666;">Format: [I], [II], [III], [IV: D, E, F, G, H]</small>
+        </div>
+        <div>
+            <label>Exam Date</label>
+            <input type="date" id="examDate">
+        </div>
+        <div>
+            <label>Session</label>
+            <select id="session">
+                <option value="FN">Forenoon (FN)</option>
+                <option value="AN">Afternoon (AN)</option>
+            </select>
+        </div>
+        <div>
+            <button class="btn-generate" onclick="generate()">Generate Paper</button>
+        </div>
+    </div>
+
+    <div class="ref-table">
+        <p><strong>Quick Reference (Question Bank):</strong></p>
+        <table id="refTableContent"></table>
+    </div>
+</div>
+
+<div id="paper-container">
+    <div class="header-center title-lg">Board Of Intermediate Education, Telangana State</div>
+    <div class="header-center title-md">Practical Examination Question Paper</div>
+    <div class="header-center title-md">BOTANY</div>
+    
+    <div class="meta-container">
+        <div class="meta-row">
+            <div>Time : 3 Hours</div>
+            <div id="print-date-session" style="text-align: right;"></div>
+        </div>
+    </div>
+    <hr>
+
+    <div class="section">
+        <span class="marks-right">Marks : 06</span>
+        <div class="sec-head">SECTION - I</div>
+        <div class="q-body">
+            I. Describe vegetative and floral characters of the given twig <strong>‘A’ — <span id="valA"></span></strong> in technical terms. Draw labelled diagrams of the twig with inflorescence and L.S. of flower. Give floral diagram and floral formula. Identify it’s family.
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="marks-right">Marks : 06</span>
+        <div class="sec-head">SECTION - II</div>
+        <div class="q-body">
+            II. Take T.S. of the given material <strong>‘B’ — <span id="valB"></span></strong>. Stain, mount and leave the preparation for evaluation, Identify it and draw a well labelled diagram (Sector only). (No need to write identification characters).
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="marks-right">Marks : 06</span>
+        <div class="sec-head">SECTION - III</div>
+        <div class="q-body">
+            III. <strong>Experiment:</strong> <span id="valC"></span>. Conduct the physiological experiment. Write the aim, principle, observation and inference/result.
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="marks-right">Marks : 05</span>
+        <div class="sec-head">SECTION - IV</div>
+        <div class="q-body">IV. Identify D, E, F, G, H giving reasons:</div>
+        <div class="sub-list" id="valList"></div>
+    </div>
+
+    <div class="section">
+        <span class="marks-right">Marks : 07</span>
+        <div class="sec-head">SECTION - V</div>
+        <div class="q-body">V. Record and Herbarium</div>
+    </div>
+</div>
+
+<div id="print-nav" style="display:none; text-align: center; margin-top: 20px;">
+    <button onclick="window.print()" style="padding:10px 30px; background: green; color: white;">Print Now</button>
+    <button onclick="location.reload()" style="padding:10px 30px;">Restart</button>
+</div>
+
+<script>
+    const bank = {
+        1: "Fabaceae - Tephrosia purpurea",
+        2: "Solanaceae - Datura metel",
+        3: "Liliaceae - Allium cepa",
+        4: "T.S. of Dicot stem (Primary)",
+        5: "T.S. of Monocot stem",
+        6: "T.S. of Dicot root (Primary)",
+        7: "T.S. of Monocot root",
+        8: "Potato Osmoscope (Osmosis)",
+        9: "Plasmolysis in epidermal peel of leaf",
+        10: "Transpiration by Cobalt Chloride paper method",
+        11: "Separation of leaf pigments (Chromatography)",
+        12: "Storage root: Carrot",
+        13: "Epiphytic roots: Vanda",
+        14: "Nodular roots: Arachis",
+        15: "Rhizome: Ginger",
+        16: "Corm: Colocasia",
+        17: "Stem tuber: Potato",
+        18: "Bulb: Onion",
+        19: "Stem tendril: Passiflora",
+        20: "Thorns: Bougainvillea",
+        21: "Offsets: Pistia",
+        22: "Phylloclade: Opuntia",
+        23: "Phyllode: Acacia melanoxylon",
+        24: "Reproductive leaves: Bryophyllum",
+        25: "Trap leaves: Nepenthes",
+        26: "Verticillaster: Leucas",
+        27: "Cyathium: Euphorbia",
+        28: "Hypanthodium: Ficus",
+        29: "Berry: Tomato",
+        30: "Hesperidium: Citrus",
+        31: "Pepo: Cucumis",
+        32: "Pome: Apple",
+        33: "Drupe: Coconut",
+        34: "Nostoc: Vegetative filament",
+        35: "Spirogyra: Vegetative filament",
+        36: "Rhizopus: Vegetative mycelium",
+        37: "Agaricus: Basidiocarp",
+        38: "Marchantia: Thallus",
+        39: "Funaria: Plant with sporophyte",
+        40: "Pteris: Plant",
+        41: "Selaginella: Plant",
+        42: "Cycas: Microsporophyll",
+        43: "Cycas: Megasporophyll",
+        44: "Pisum (Pea): Plant",
+        45: "Zea (Corn): Plant"
+    };
+
+    // Populate the reference table on the home page
+    let tableHtml = "<tr><th>No.</th><th>Specimen / Experiment</th></tr>";
+    for (let key in bank) {
+        tableHtml += `<tr><td>${key}</td><td>${bank[key]}</td></tr>`;
+    }
+    document.getElementById('refTableContent').innerHTML = tableHtml;
+
+    function generate() {
+        const input = document.getElementById('qNumbers').value;
+        const nums = input.split(',').map(n => n.trim());
+        const date = document.getElementById('examDate').value;
+        const session = document.getElementById('session').value;
+
+        if(nums.length < 8 || !date) { alert("Please enter all 8 numbers and the date."); return; }
+
+        // Metadata
+        document.getElementById('print-date-session').innerHTML = `Date : ${date}, Session : ${session}<br>Total Marks : 30`;
+
+        // Section I, II, III
+        document.getElementById('valA').innerText = bank[nums[0]] || "Unknown (" + nums[0] + ")";
+        document.getElementById('valB').innerText = bank[nums[1]] || "Unknown (" + nums[1] + ")";
+        document.getElementById('valC').innerText = bank[nums[2]] || "Unknown (" + nums[2] + ")";
+
+        // Section IV (D, E, F, G, H)
+        const idLabels = ['D', 'E', 'F', 'G', 'H'];
+        let listHtml = "";
+        for(let i=0; i<5; i++) {
+            const val = bank[nums[i+3]] || "Unknown Specimen";
+            listHtml += `<div><strong>${idLabels[i]} :</strong> ${val}</div>`;
+        }
+        document.getElementById('valList').innerHTML = listHtml;
+
+        // Display Paper
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('paper-container').style.display = 'block';
+        document.getElementById('print-nav').style.display = 'block';
+    }
+</script>
+</body>
+</html>
