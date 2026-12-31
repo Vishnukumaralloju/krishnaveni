@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | Shree Krishna (Krishnaveni P)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-bright: #f7e39c;
+            --teal: #0f4c5c;
+            --dark-bg: #050507;
+            --panel-bg: rgba(14, 16, 22, 0.78);
+            --border-gold: rgba(212, 175, 55, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: #f4f1ea;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND: 3D ROTATING DNA HELIX --- */
+        .dna-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            opacity: 0.48;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .helix {
+            position: relative;
+            width: 220px;
+            height: 620px;
+            transform-style: preserve-3d;
+            animation: rotateHelix 18s linear infinite;
+        }
+
+        .dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.85);
+        }
+
+        .rung {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+            transform-origin: left center;
+        }
+
+        @keyframes rotateHelix {
+            from { transform: rotateY(0deg) rotateX(12deg); }
+            to { transform: rotateY(360deg) rotateX(12deg); }
+        }
+
+        /* --- SUBTLE SPARKLES --- */
+        .sparkles {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            opacity: 0;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.6); }
+            50% { opacity: 0.85; transform: scale(1.4); }
+        }
+
+        /* --- CONTENT LAYER --- */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 52px 20px 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(15, 76, 92, 0.26), transparent 55%),
+                radial-gradient(circle at center, rgba(5, 5, 7, 0.25) 0%, var(--dark-bg) 84%);
+        }
+
+        /* --- PROFILE PHOTO WITH BLENDED EDGES --- */
+        .profile-container {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .profile-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 42px rgba(212, 175, 55, 0.16);
+            pointer-events: none;
+        }
+
+        .profile-img {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%;
+            -webkit-mask-image: radial-gradient(circle, #000 46%, transparent 76%);
+            mask-image: radial-gradient(circle, #000 46%, transparent 76%);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .profile-container:hover .profile-img {
+            transform: scale(1.03);
+            filter: contrast(1.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border-gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        /* --- GOLD LIGHTNING FOCUS TEXT --- */
+        h1 {
+            font-family: 'Cinzel', 'Segoe UI', serif;
+            font-size: clamp(2.1rem, 6.6vw, 4.1rem);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #6b5619 0%, var(--gold) 38%, #fff7db 50%, var(--gold) 62%, #6b5619 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: lightningSweep 5s linear infinite;
+        }
+
+        @keyframes lightningSweep {
+            to { background-position: 220% center; }
+        }
+
+        .subtitle {
+            color: #d6d1c6;
+            font-size: 1.08rem;
+            margin: 12px 0 0;
+            letter-spacing: 0.6px;
+            max-width: 660px;
+            line-height: 1.65;
+        }
+
+        /* --- ACTION CONTROLS --- */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .enter-link {
+            text-decoration: none;
+        }
+
+        .btn-enter, .btn-secondary {
+            padding: 13px 30px;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.35s ease;
+            backdrop-filter: blur(6px);
+        }
+
+        .btn-enter {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+        }
+
+        .btn-enter:hover {
+            background: var(--gold);
+            color: #09090b;
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ece8de;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        /* --- WISHES CARDS --- */
+        .wishes-grid {
+            margin-top: 38px;
+            width: min(880px, 100%);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            text-align: left;
+        }
+
+        .wish-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-bright);
+        }
+
+        .wish-tag {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .wish-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: var(--gold-bright);
+            margin: 0 0 10px;
+        }
+
+        .wish-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.72;
+            color: #efeae0;
+        }
+
+        /* --- LETTER PANEL --- */
+        .letter-panel {
+            margin-top: 24px;
+            width: min(880px, 100%);
+            background: linear-gradient(160deg, rgba(15, 76, 92, 0.25), rgba(14, 16, 22, 0.88));
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px 30px;
+            text-align: left;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        .letter-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .letter-top h2 {
+            font-family: 'Cinzel', serif;
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--gold-bright);
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .chip-btn {
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #f4f1ea;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .chip-btn:hover, .chip-btn.active {
+            background: var(--gold);
+            color: #09090b;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 50;
+            background: #141720;
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+            .letter-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dna-canvas" id="dna-bg" aria-hidden="true">
+        <div class="helix" id="helix-container"></div>
+    </div>
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-ring"></div>
+            <img
+                src="https://lh3.googleusercontent.com/d/1WFP-AROAXTS0X7lS5npK6g2uHGYmnT5m"
+                class="profile-img"
+                alt="Shree Krishna — Krishnaveni P"
+                onerror="this.onerror=null; this.src='profilepic.jpg';"
+            >
+        </div>
+
+        <span class="badge">Happy New Year 2027 ✨</span>
+        <h1>Shree Krishna</h1>
+        <p class="subtitle">
+            For my Krishnaveni P — may 2027 bring you calm mornings, bright milestones, warm laughter, and every dream you quietly hold close.
+        </p>
+
+        <div class="actions">
+            <button class="btn-enter" id="copy-wish-btn" type="button">Copy New Year Wish</button>
+            <a href="https://sites.google.com/view/krishp/extra-cellular-matrix?authuser=0" class="enter-link" target="_blank" rel="noopener noreferrer">
+                <button class="btn-secondary" type="button">Biochemistry Matrix</button>
+            </a>
+        </div>
+
+        <section class="wishes-grid" aria-label="2027 New Year Wishes">
+            <article class="wish-card">
+                <span class="wish-tag">Heartfelt Wish</span>
+                <h2>A Radiant 2027</h2>
+                <p>Happy New Year, my love. May every day of 2027 treat you as gently as you treat the world—full of peace, confidence, and small moments that make you smile.</p>
+            </article>
+            <article class="wish-card">
+                <span class="wish-tag">తెలుగు శుభాకాంక్షలు</span>
+                <h2>నూతన సంవత్సర 2027</h2>
+                <p>కృష్ణవేణి, కొత్త సంవత్సరం 2027 మీ జీవితంలో ఆనందం, ఆరోగ్యం, విజయాల వెలుగులు నింపాలి. మీరు ఎంచుకున్న ప్రతి అడుగులోనూ తోడుగా, గర్వంగా ఉండే క్షణాలు రావాలని కోరుకుంటున్నాను.</p>
+            </article>
+            <article class="wish-card">
+                <span class="wish-tag">Always Admired</span>
+                <h2>Grace &amp; Strength</h2>
+                <p>You inspire me every single day—as my guide, my friend, and the girl my heart treasures. Here’s to your growth, your joy, and our memories in 2027.</p>
+            </article>
+        </section>
+
+        <section class="letter-panel" aria-live="polite">
+            <div class="letter-top">
+                <h2 id="letter-title">Midnight 2027 Note</h2>
+                <span style="color: var(--gold); font-size: 0.85rem;">Shree Krishnam ❤️🙇</span>
+            </div>
+            <p id="letter-body" style="margin:0; line-height:1.85; color:#f4f1ea; font-size:1rem;">
+                “As 2027 begins, my first wish is simply for your peace of mind. Thank you for every conversation, every poem you inspired, and every quiet moment that made the year brighter.”
+            </p>
+            <div class="controls-row">
+                <button class="chip-btn active" data-wish="0" type="button">Midnight Note</button>
+                <button class="chip-btn" data-wish="1" type="button">Romantic Verse</button>
+                <button class="chip-btn" data-wish="2" type="button">Telugu Blessing</button>
+                <button class="chip-btn" data-wish="3" type="button">Future Promise</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Wish copied to clipboard!</div>
+
+    <script>
+        // 1. 3D DNA Helix
+        const container = document.getElementById('helix-container');
+        const totalDots = 46;
+        for (let i = 0; i < totalDots; i++) {
+            const angle = (i / totalDots) * Math.PI * 4;
+            const yPos = i * 13;
+            const radius = 78;
+            const centerX = 110;
+
+            const x1 = Math.cos(angle) * radius + centerX;
+            const z1 = Math.sin(angle) * radius;
+            const x2 = Math.cos(angle + Math.PI) * radius + centerX;
+            const z2 = Math.sin(angle + Math.PI) * radius;
+
+            const dot1 = document.createElement('div');
+            dot1.className = 'dot';
+            dot1.style.top = yPos + 'px';
+            dot1.style.left = x1 + 'px';
+            dot1.style.transform = `translateZ(${z1}px)`;
+
+            const dot2 = document.createElement('div');
+            dot2.className = 'dot';
+            dot2.style.top = yPos + 'px';
+            dot2.style.left = x2 + 'px';
+            dot2.style.transform = `translateZ(${z2}px)`;
+
+            container.appendChild(dot1);
+            container.appendChild(dot2);
+
+            if (i % 3 === 0) {
+                const rung = document.createElement('div');
+                rung.className = 'rung';
+                const dx = x2 - x1;
+                rung.style.top = (yPos + 3) + 'px';
+                rung.style.left = Math.min(x1, x2) + 'px';
+                rung.style.width = Math.abs(dx) + 'px';
+                rung.style.transform = `translateZ(${(z1 + z2) / 2}px)`;
+                container.appendChild(rung);
+            }
+        }
+
+        // 2. Subtle Gold Sparkles
+        const sparklesEl = document.getElementById('sparkles');
+        for (let i = 0; i < 36; i++) {
+            const spark = document.createElement('span');
+            spark.className = 'spark';
+            spark.style.left = (Math.random() * 100) + '%';
+            spark.style.top = (Math.random() * 100) + '%';
+            spark.style.setProperty('--dur', (3 + Math.random() * 4).toFixed(1) + 's');
+            spark.style.setProperty('--delay', (Math.random() * 4).toFixed(1) + 's');
+            sparklesEl.appendChild(spark);
+        }
+
+        // 3. Switchable Wishes
+        const wishNotes = [
+            {
+                title: 'Midnight 2027 Note',
+                text: '“As 2027 begins, my first wish is simply for your peace of mind. Thank you for every conversation, every poem you inspired, and every quiet moment that made the year brighter.”'
+            },
+            {
+                title: 'Romantic Verse',
+                text: '“Of all the chapters waiting in 2027, my favorite is still the one where I get to admire you—your kindness, your brilliance, and the warmth you bring into my life.”'
+            },
+            {
+                title: 'Telugu Blessing',
+                text: '“నదిలా ప్రశాంతంగా సాగే నీ నవ్వు 2027లో మరింత కాంతివంతంగా వెలగాలి. కృష్ణవేణి, నీ కలలన్నీ నిజమయ్యే అద్భుత సంవత్సరం ఇది కావాలని మనస్ఫూర్తిగా కోరుకుంటున్నాను.”'
+            },
+            {
+                title: 'Future Promise',
+                text: '“Here’s to steadier days, bolder achievements, and more time spent together—cheering for you in 2027 just as loudly as I do today.”'
+            }
+        ];
+
+        const titleEl = document.getElementById('letter-title');
+        const bodyEl = document.getElementById('letter-body');
+        const chips = document.querySelectorAll('.chip-btn');
+
+        chips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const idx = Number(chip.dataset.wish);
+                titleEl.textContent = wishNotes[idx].title;
+                bodyEl.textContent = wishNotes[idx].text;
+                chips.forEach((c) => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+        });
+
+        // 4. Copy Wish Button
+        const copyBtn = document.getElementById('copy-wish-btn');
+        const toast = document.getElementById('toast');
+
+        copyBtn.addEventListener('click', async () => {
+            const textToCopy = `Happy New Year 2027, Shree Krishna (Krishnaveni)! ${bodyEl.textContent}`;
+            try {
+                await navigator.clipboard.writeText(textToCopy);
+                toast.textContent = '2027 wish copied to clipboard!';
+            } catch {
+                toast.textContent = 'Select or copy the wish text directly from the page.';
+            }
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        });
+    </script>
+</body>
+</html>
